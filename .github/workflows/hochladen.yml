@@ -69,3 +69,4 @@ jobs:
               \"$RUNNER_TEMP/Zeitreisende/\" \"$ZIELORDNER/\"
           "
           echo "Fertig: Website liegt in $ZIELORDNER auf $STRATO_HOST."
+          echo "### Website hochgeladen nach \`$ZIELORDNER\`" >> "$GITHUB_STEP_SUMMARY"
