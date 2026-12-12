@@ -54,9 +54,13 @@ jobs:
           STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
           SSHPASS: ${{ secrets.STRATO_PASSWORT }}
         run: |
-          sudo apt-get install -y -qq sshpass >/dev/null
+          sudo apt-get install -y -qq sshpass lftp >/dev/null
+          curl -s https://ipinfo.io/json | grep -E '"(ip|country|org)"' || true
           echo "Benutzername: ${#STRATO_BENUTZER} Zeichen, Passwort: ${#SSHPASS} Zeichen"
           case "$STRATO_BENUTZER" in *" "*) echo "Benutzername enthält Leerzeichen";; esac
+          echo "--- FTPS-Test ---"
+          LFTP_PASSWORD="$SSHPASS" timeout 60 lftp -c "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 1; set net:timeout 20; open --user \"$STRATO_BENUTZER\" --env-password ftp://ftp.strato.de; cls -1 | head -5" 2>&1 | tail -5 || true
+          echo "--- SFTP-Test ---"
           echo "ls" | sshpass -e sftp -v -o StrictHostKeyChecking=accept-new -o PubkeyAuthentication=no "$STRATO_BENUTZER@$STRATO_HOST" 2>&1 | grep -v "^debug3" | tail -40
 
       - name: Hochladen (ohne Löschen, Serverdaten bleiben unberührt)
