@@ -1,0 +1,71 @@
+name: Website auf Strato hochladen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "seite/**"
+      - "geheim/**"
+      - "werkzeug/**"
+      - ".github/workflows/hochladen.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: strato-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Zugangsdaten prüfen
+        env:
+          GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL }}
+          STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
+          STRATO_PASSWORT: ${{ secrets.STRATO_PASSWORT }}
+        run: |
+          fehlt=""
+          [ -n "$GEHEIM_SCHLUESSEL" ] || fehlt="$fehlt GEHEIM_SCHLUESSEL"
+          [ -n "$STRATO_BENUTZER" ] || fehlt="$fehlt STRATO_BENUTZER"
+          [ -n "$STRATO_PASSWORT" ] || fehlt="$fehlt STRATO_PASSWORT"
+          if [ -n "$fehlt" ]; then
+            echo "::error::Diese geheimen Einstellungen fehlen in GitHub:$fehlt"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Website zusammensetzen
+        env:
+          GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL }}
+        run: python3 werkzeug/entschluesseln.py "$RUNNER_TEMP/Zeitreisende"
+
+      - name: lftp installieren
+        run: sudo apt-get install -y -qq lftp >/dev/null
+
+      - name: Hochladen (ohne Löschen, Serverdaten bleiben unberührt)
+        env:
+          STRATO_HOST: ${{ vars.STRATO_HOST || 'ssh.strato.de' }}
+          ZIELORDNER: ${{ vars.ZIELORDNER || 'Zeitreisende' }}
+          STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
+          LFTP_PASSWORD: ${{ secrets.STRATO_PASSWORT }}
+        run: |
+          # Kein --delete: auf dem Server wird nichts gelöscht.
+          # -x: Ersteinrichtung, Passwort, Termin, Besetzung, Gästeliste, Häkchen,
+          #     Fingerfood und Originale werden nie angefasst.
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            set net:timeout 30
+            set net:reconnect-interval-base 5
+            open --user \"$STRATO_BENUTZER\" --env-password sftp://$STRATO_HOST
+            mirror --reverse --no-perms --parallel=4 --verbose=1 \
+              -x '^admin/daten-[^/]+/(setup|mitbringen|passwort|besetzung|termin|gaeste|todo)\\.php$' \
+              -x '(^|/)Original - [^/]*$' \
+              \"$RUNNER_TEMP/Zeitreisende/\" \"$ZIELORDNER/\"
+          "
+          echo "Fertig: Website liegt in $ZIELORDNER auf $STRATO_HOST."
