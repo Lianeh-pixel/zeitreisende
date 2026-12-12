@@ -27,11 +27,13 @@ jobs:
           GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL }}
           STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
           STRATO_PASSWORT: ${{ secrets.STRATO_PASSWORT }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
         run: |
           fehlt=""
           [ -n "$GEHEIM_SCHLUESSEL" ] || fehlt="$fehlt GEHEIM_SCHLUESSEL"
           [ -n "$STRATO_BENUTZER" ] || fehlt="$fehlt STRATO_BENUTZER"
           [ -n "$STRATO_PASSWORT" ] || fehlt="$fehlt STRATO_PASSWORT"
+          [ -n "$SFTP_HOST" ] || fehlt="$fehlt SFTP_HOST"
           if [ -n "$fehlt" ]; then
             echo "::error::Diese geheimen Einstellungen fehlen in GitHub:$fehlt"
             exit 1
@@ -47,29 +49,18 @@ jobs:
       - name: lftp installieren
         run: sudo apt-get install -y -qq lftp >/dev/null
 
-      - name: Verbindungstest (Diagnose)
-        continue-on-error: true
-        env:
-          STRATO_HOST: ${{ vars.STRATO_HOST || 'ssh.strato.de' }}
-          STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
-          SSHPASS: ${{ secrets.STRATO_PASSWORT }}
-        run: |
-          sudo apt-get install -y -qq sshpass lftp >/dev/null
-          curl -s https://ipinfo.io/json | grep -E '"(ip|country|org)"' || true
-          echo "Benutzername: ${#STRATO_BENUTZER} Zeichen, Passwort: ${#SSHPASS} Zeichen"
-          case "$STRATO_BENUTZER" in *" "*) echo "Benutzername enthält Leerzeichen";; esac
-          echo "--- FTPS-Test ---"
-          LFTP_PASSWORD="$SSHPASS" timeout 60 lftp -c "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 1; set net:timeout 20; open --user \"$STRATO_BENUTZER\" --env-password ftp://ftp.strato.de; cls -1 | head -5" 2>&1 | tail -5 || true
-          echo "--- SFTP-Test ---"
-          echo "ls" | sshpass -e sftp -v -o StrictHostKeyChecking=accept-new -o PubkeyAuthentication=no "$STRATO_BENUTZER@$STRATO_HOST" 2>&1 | grep -v "^debug3" | tail -40
-
       - name: Hochladen (ohne Löschen, Serverdaten bleiben unberührt)
         env:
-          STRATO_HOST: ${{ vars.STRATO_HOST || 'ssh.strato.de' }}
-          ZIELORDNER: ${{ vars.ZIELORDNER || 'Zeitreisende' }}
+          STRATO_HOST: ${{ secrets.SFTP_HOST }}
+          ZIELORDNER: ${{ vars.ZIELORDNER || format('{0}/Zeitreisende', vars.SITE_DIR || 'hauptseite') }}
           STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
           LFTP_PASSWORD: ${{ secrets.STRATO_PASSWORT }}
         run: |
+          # Sicherheitscheck: Zielordner muss die bestehende Website sein (mit admin/)
+          if ! lftp -c "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; open --user \"$STRATO_BENUTZER\" --env-password sftp://$STRATO_HOST; cls -1 \"$ZIELORDNER/\"" | grep -q "admin/"; then
+            echo "::error::Im Ordner $ZIELORDNER auf dem Server liegt keine Zeitreisende-Website (kein admin/). Abbruch, damit nichts an die falsche Stelle kommt."
+            exit 1
+          fi
           # Kein --delete: auf dem Server wird nichts gelöscht.
           # -x: Ersteinrichtung, Passwort, Termin, Besetzung, Gästeliste, Häkchen,
           #     Fingerfood und Originale werden nie angefasst.
@@ -78,8 +69,6 @@ jobs:
             set net:max-retries 2
             set net:timeout 30
             set net:reconnect-interval-base 5
-            set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=keyboard-interactive,password\"
-            debug 3
             open --user \"$STRATO_BENUTZER\" --env-password sftp://$STRATO_HOST
             mirror --reverse --no-perms --parallel=4 --verbose=1 \
               -x '^admin/daten-[^/]+/(setup|mitbringen|passwort|besetzung|termin|gaeste|todo)\\.php$' \

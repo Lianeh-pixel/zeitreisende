@@ -23,12 +23,13 @@ Gästeliste, Häkchen, Fingerfood). Original-Dateien („Original - …“) komm
 
 | Name | Inhalt |
 |---|---|
+| `SFTP_HOST` | SFTP-Server (derselbe Wert wie in den anderen Projekten) |
 | `STRATO_BENUTZER` | SFTP-Benutzername bei Strato |
 | `STRATO_PASSWORT` | Passwort dieses SFTP-Zugangs |
 | `GEHEIM_SCHLUESSEL` | Schlüssel zum Entschlüsseln von `geheim/` |
 
-Optional unter **Variables**: `ZIELORDNER` (Standard `Zeitreisende`, relativ zum SFTP-Startordner)
-und `STRATO_HOST` (Standard `ssh.strato.de`).
+Optional unter **Variables**: `ZIELORDNER` (Standard `hauptseite/Zeitreisende`). Der Upload bricht ab,
+wenn dort keine bestehende Zeitreisende-Website (mit `admin/`) liegt.
 
 ## Neue Fassung einspielen (macht Claude)
 
