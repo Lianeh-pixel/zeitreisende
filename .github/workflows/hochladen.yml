@@ -47,6 +47,18 @@ jobs:
       - name: lftp installieren
         run: sudo apt-get install -y -qq lftp >/dev/null
 
+      - name: Verbindungstest (Diagnose)
+        continue-on-error: true
+        env:
+          STRATO_HOST: ${{ vars.STRATO_HOST || 'ssh.strato.de' }}
+          STRATO_BENUTZER: ${{ secrets.STRATO_BENUTZER }}
+          SSHPASS: ${{ secrets.STRATO_PASSWORT }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          echo "Benutzername: ${#STRATO_BENUTZER} Zeichen, Passwort: ${#SSHPASS} Zeichen"
+          case "$STRATO_BENUTZER" in *" "*) echo "Benutzername enthält Leerzeichen";; esac
+          echo "ls" | sshpass -e sftp -v -o StrictHostKeyChecking=accept-new -o PubkeyAuthentication=no "$STRATO_BENUTZER@$STRATO_HOST" 2>&1 | grep -v "^debug3" | tail -40
+
       - name: Hochladen (ohne Löschen, Serverdaten bleiben unberührt)
         env:
           STRATO_HOST: ${{ vars.STRATO_HOST || 'ssh.strato.de' }}
