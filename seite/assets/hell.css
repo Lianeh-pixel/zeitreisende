@@ -198,3 +198,10 @@ header.ahd .pf svg{display:block;width:100%;height:100%}
 header.ahd .pf.l{left:calc(50% - min(470px, 50vw - 12px))}
 header.ahd .pf.r{right:calc(50% - min(470px, 50vw - 12px))}
 @media(max-width:600px){header.ahd .pf{width:16px;height:28px}}
+
+/* Blauer Doppelrand wie auf den Depeschen (Lia 18.12.), keine Eckverzierungen */
+:root{--corners:none}
+.ornate{background:#fff!important;box-shadow:inset 0 0 0 10px #fff,inset 0 0 0 12px #17324a,inset 0 0 0 16px #fff,inset 0 0 0 17px #8fa3b5,0 1px 2px rgba(15,38,51,.10),0 8px 18px rgba(15,38,51,.10),0 30px 50px -22px rgba(15,38,51,.32)!important}
+.ccard{background-image:none!important;box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8.5px #17324a,inset 0 0 0 11px #fff,inset 0 0 0 12px #8fa3b5,0 1px 2px rgba(15,38,51,.10),0 6px 14px rgba(15,38,51,.10)!important}
+@media (max-width:560px){.ornate{padding:40px 26px 34px!important;box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px #17324a,inset 0 0 0 13px #fff,inset 0 0 0 14px #8fa3b5,0 1px 2px rgba(15,38,51,.10),0 8px 18px rgba(15,38,51,.10)!important}}
+.ornate .ornate{box-shadow:none!important}
