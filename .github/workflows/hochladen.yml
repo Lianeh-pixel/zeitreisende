@@ -75,5 +75,22 @@ jobs:
               -x '(^|/)Original - [^/]*$' \
               \"$RUNNER_TEMP/Zeitreisende/\" \"$ZIELORDNER/\"
           "
+          # Alte Dateien, die Lia am 18.12. aussortiert hat (fehlen sie schon, passiert nichts)
+          cat > "$RUNNER_TEMP/aufraeumen.lftp" <<EOF
+          set sftp:auto-confirm yes
+          set cmd:fail-exit no
+          set net:max-retries 2
+          set net:timeout 30
+          open --user "$STRATO_BENUTZER" --env-password sftp://$STRATO_HOST
+          cd "$ZIELORDNER/admin"
+          glob -d rm -r -f daten-*/dateien/2?Rollenhefte
+          glob rm -f daten-*/dateien/1?Spielleitung/Depeschen-Texte?(noch?ohne?Gestaltung).docx
+          glob rm -f daten-*/dateien/1?Spielleitung/Fingerfood_Krimiparty.xlsx
+          glob rm -f daten-*/dateien/3?Beweisstuecke/Ersatzprotokolle?(alle).zip
+          glob rm -f daten-*/dateien/4?Spielmaterialien/Depeschen?Akt?I?bis?IV.pdf
+          glob rm -f daten-*/dateien/4?Spielmaterialien/Spielmaterialien?gesammelt?(Notizbuch,?Grundriss,?Statuten,?Anklageschrift).pdf
+          EOF
+          sed -i 's/^ *//' "$RUNNER_TEMP/aufraeumen.lftp"
+          lftp -f "$RUNNER_TEMP/aufraeumen.lftp" >/dev/null 2>&1 || true
           echo "Fertig: Website liegt in $ZIELORDNER auf $STRATO_HOST."
           echo "### Website hochgeladen nach \`$ZIELORDNER\`" >> "$GITHUB_STEP_SUMMARY"
