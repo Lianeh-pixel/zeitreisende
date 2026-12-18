@@ -106,3 +106,6 @@ main{transition:opacity .18s,transform .18s}
 body.wisch-l main{opacity:0;transform:translateX(-60px)}body.wisch-r main{opacity:0;transform:translateX(60px)}
 html.wk-l .reveal{transform:translateX(70px);transition:opacity .5s ease,transform .5s ease}html.wk-r .reveal{transform:translateX(-70px);transition:opacity .5s ease,transform .5s ease}html.wk-l .reveal.in,html.wk-r .reveal.in{transform:none}
 .statuten{border-top:0;padding-top:4px;margin-top:.6em}.statuten .sh{display:none}
+/* Anwesende: Personenteil ohne eigenes Blatt (Lia 18.12.) */
+.ornate .who.ornate,.who.ornate{background:none!important;box-shadow:none!important;border:0!important;padding:26px 10px 6px;margin-top:18px;border-top:1px solid rgba(46,84,104,.18)!important}
+.yr[aria-selected=true] i{box-shadow:0 0 0 4px rgba(61,106,128,.18),0 0 12px rgba(61,106,128,.35)}
