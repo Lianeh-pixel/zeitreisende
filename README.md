@@ -16,8 +16,11 @@ starten: Reiter **Actions** → „Website auf Strato hochladen“ → **Run wor
 
 Auf dem Server wird **nichts gelöscht**. Diese Dateien liegen nicht im Repository und werden nie
 hochgeladen: `setup.php`, `passwort.php`, `termin.php`, `besetzung.php`, `gaeste.php`, `todo.php`,
-`mitbringen.php` im Ordner `admin/daten-…/` (Ersteinrichtung, Passwort, Termin, Besetzung,
-Gästeliste, Häkchen, Fingerfood). Original-Dateien („Original - …“) kommen nie ins Paket.
+`mitbringen.php`, `sperre.json` im Ordner `admin/daten-…/` (Ersteinrichtung, altes Passwort, Termin, Besetzung,
+Gästeliste, Häkchen, Fingerfood, Anmeldesperre).
+
+Der Admin-Bereich meldet mit einem festen Code an (nur sein Hash steht verschlüsselt in `admin/index.php`),
+nach 5 Fehlversuchen je Gerät bzw. 50 insgesamt ist die Anmeldung 15 Minuten gesperrt. Original-Dateien („Original - …“) kommen nie ins Paket.
 
 ## Geheime Einstellungen (Settings → Secrets and variables → Actions)
 

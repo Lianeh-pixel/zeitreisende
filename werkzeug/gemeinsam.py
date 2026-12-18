@@ -7,9 +7,9 @@ import subprocess
 import tempfile
 
 # Diese Dateien liegen nur auf dem Server und werden NIE ins Repo gelegt oder hochgeladen.
-# (Ersteinrichtung, Passwort, Termin, Besetzung, Gästeliste, Häkchen, Fingerfood)
+# (Ersteinrichtung, Passwort, Termin, Besetzung, Gästeliste, Häkchen, Fingerfood, Anmeldesperre)
 SERVERDATEN = re.compile(
-    r"^admin/daten-[^/]+/(setup|mitbringen|passwort|besetzung|termin|gaeste|todo)\.php$"
+    r"^admin/daten-[^/]+/((setup|mitbringen|passwort|besetzung|termin|gaeste|todo)\.php|sperre\.json)$"
 )
 # Originale gehören nicht auf die Website.
 ORIGINALE = re.compile(r"(^|/)Original - [^/]*$")
