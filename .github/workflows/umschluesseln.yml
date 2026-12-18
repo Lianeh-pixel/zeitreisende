@@ -1,0 +1,61 @@
+name: Schlüssel wechseln (einmalig)
+
+# Entschlüsselt geheim/ mit GEHEIM_SCHLUESSEL und verschlüsselt alles neu mit
+# GEHEIM_SCHLUESSEL_NEU. Danach in GitHub GEHEIM_SCHLUESSEL auf den neuen Wert
+# setzen und GEHEIM_SCHLUESSEL_NEU löschen. Lädt nichts auf den Server.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: strato-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  umschluesseln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Schlüssel prüfen
+        env:
+          ALT: ${{ secrets.GEHEIM_SCHLUESSEL }}
+          NEU: ${{ secrets.GEHEIM_SCHLUESSEL_NEU }}
+        run: |
+          [ -n "$ALT" ] || { echo "::error::GEHEIM_SCHLUESSEL fehlt"; exit 1; }
+          [ -n "$NEU" ] || { echo "::error::GEHEIM_SCHLUESSEL_NEU fehlt"; exit 1; }
+          [ "$ALT" != "$NEU" ] || { echo "::error::Neuer Schlüssel ist gleich dem alten"; exit 1; }
+          [ ${#NEU} -ge 12 ] || { echo "::error::Neuer Schlüssel ist kürzer als 12 Zeichen"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - name: Mit altem Schlüssel entschlüsseln
+        env:
+          GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL }}
+        run: python3 werkzeug/entschluesseln.py "$RUNNER_TEMP/Zeitreisende"
+
+      - name: Mit neuem Schlüssel verschlüsseln
+        env:
+          GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL_NEU }}
+        run: |
+          rm -f geheim/*
+          python3 werkzeug/aktualisieren.py "$RUNNER_TEMP/Zeitreisende"
+
+      - name: Gegenprobe mit neuem Schlüssel
+        env:
+          GEHEIM_SCHLUESSEL: ${{ secrets.GEHEIM_SCHLUESSEL_NEU }}
+        run: |
+          python3 werkzeug/entschluesseln.py "$RUNNER_TEMP/Probe"
+          diff -r "$RUNNER_TEMP/Zeitreisende" "$RUNNER_TEMP/Probe" >/dev/null
+          rm -rf "$RUNNER_TEMP/Zeitreisende" "$RUNNER_TEMP/Probe"
+
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A geheim seite
+          git commit -m "Verschlüsselung auf neuen Schlüssel umgestellt"
+          git push
+          echo "### Fertig. Jetzt GEHEIM_SCHLUESSEL auf den neuen Wert setzen und GEHEIM_SCHLUESSEL_NEU löschen." >> "$GITHUB_STEP_SUMMARY"
