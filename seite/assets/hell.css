@@ -164,3 +164,10 @@ html.adm-sec,html.adm-ov,html.adm-sec body,html.adm-ov body{overflow-anchor:none
 p.logout{top:calc(14px + env(safe-area-inset-top))!important}
 main>section.panel{scroll-margin-top:3000px}
 html.adm-sec main,html.adm-ov main{position:static}
+/* Weniger Luft (Lia 18.12.) */
+header{padding-bottom:44px!important;margin-bottom:38px!important}
+@media (max-width:899px){header{padding-top:34px!important;padding-bottom:36px!important;margin-bottom:30px!important}}
+section.panel .ah{padding:0 0 14px!important}
+html.adm-sec main>section.panel.cur{margin-top:0!important}
+footer{margin-top:30px!important}
+main>.lead{margin:20px auto 14px!important}main>.carousel{margin-top:16px!important}
