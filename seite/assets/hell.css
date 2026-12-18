@@ -88,3 +88,13 @@ body{background:#e9eff3!important}
 .ornate{background:var(--corners),#fff!important;background-position:8px 8px,calc(100% - 8px) 8px,8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),0 0!important;background-size:72px 72px,72px 72px,72px 72px,72px 72px,auto!important;background-repeat:no-repeat!important}
 .ornate .ornate,.who.ornate{background:linear-gradient(180deg,#f2f7f9,#fff)!important}
 @media (max-width:640px){.ccard{background-size:48px 48px,48px 48px,48px 48px,48px 48px,auto!important}}
+
+/* Kein seitliches Verrutschen am Handy (Lia 18.12.) */
+html,body{overflow-x:clip}
+@media (max-width:899px){.track{margin:0 0 -30px;padding:10px 4px 44px}}
+/* Timelord-Knopf im Fuß (Lia 18.12.) */
+.tl-btn{font-style:normal;display:inline-flex;align-items:center;gap:.7em;margin:26px auto 6px;padding:.75em 1.5em .75em 1.05em;border-radius:999px;font-family:var(--display);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:#e6f1f6!important;background:linear-gradient(180deg,#1d4a62,#143447);border:1px solid rgba(159,195,212,.55);box-shadow:inset 0 0 0 3px #0f2633,inset 0 0 0 4px rgba(159,195,212,.25),0 10px 24px -10px rgba(0,0,0,.6);transition:transform .3s,box-shadow .3s,border-color .3s}
+.tl-btn svg{width:24px;height:24px;color:#9fc3d4;transition:transform .8s ease}
+.tl-btn:hover,.tl-btn:focus-visible{border-color:#cfe1ea;transform:translateY(-2px);box-shadow:inset 0 0 0 3px #0f2633,inset 0 0 0 4px rgba(207,225,234,.4),0 14px 30px -10px rgba(0,0,0,.7),0 0 18px rgba(120,180,210,.25)}
+.tl-btn:hover svg,.tl-btn:focus-visible svg{transform:rotate(-360deg)}
+footer .tl-btn{display:flex;width:max-content}
