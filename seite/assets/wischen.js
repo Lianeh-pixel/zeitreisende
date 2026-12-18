@@ -2,7 +2,7 @@
 (function(){var nav=document.querySelector('.chapnav');if(!nav)return;
 var prev=null,next=null;nav.querySelectorAll('a:not(.mid)').forEach(function(a){var t=a.textContent;if(t.indexOf('‹')>-1)prev=a.href;if(t.indexOf('›')>-1)next=a.href});
 var r0=null;try{r0=sessionStorage.getItem('zrWisch');sessionStorage.removeItem('zrWisch')}catch(e){}
-if(r0){var rs=document.querySelectorAll('.reveal');document.documentElement.classList.add('wk-'+r0);rs.forEach(function(r){r.classList.remove('in')});void document.body.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){rs.forEach(function(r){r.classList.add('in')});setTimeout(function(){document.documentElement.classList.remove('wk-'+r0)},700)})})}
+if(r0)setTimeout(function(){document.documentElement.classList.remove('wk-'+r0)},1200);
 var x0=null,y0=0,t0=0;
 document.addEventListener('touchstart',function(e){if(e.touches.length!==1||(e.target.closest&&e.target.closest('input,textarea,select,.track'))){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
 document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
