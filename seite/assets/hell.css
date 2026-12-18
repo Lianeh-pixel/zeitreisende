@@ -104,3 +104,4 @@ footer .tl-btn{display:flex;width:max-content}
 /* Wischen: kurzes Ausblenden */
 main{transition:opacity .18s,transform .18s}
 body.wisch-l main{opacity:0;transform:translateX(-24px)}body.wisch-r main{opacity:0;transform:translateX(24px)}
+.statuten{border-top:0;padding-top:4px;margin-top:.6em}.statuten .sh{display:none}
