@@ -98,3 +98,9 @@ html,body{overflow-x:clip}
 .tl-btn:hover,.tl-btn:focus-visible{border-color:#cfe1ea;transform:translateY(-2px);box-shadow:inset 0 0 0 3px #0f2633,inset 0 0 0 4px rgba(207,225,234,.4),0 14px 30px -10px rgba(0,0,0,.7),0 0 18px rgba(120,180,210,.25)}
 .tl-btn:hover svg,.tl-btn:focus-visible svg{transform:rotate(-360deg)}
 footer .tl-btn{display:flex;width:max-content}
+/* Verzierungen nicht überdecken (Lia 18.12.) */
+.ornate.page{padding-bottom:84px}
+@media (max-width:640px){.ornate.page{padding-bottom:76px}}
+/* Wischen: kurzes Ausblenden */
+main{transition:opacity .18s,transform .18s}
+body.wisch-l main{opacity:0;transform:translateX(-24px)}body.wisch-r main{opacity:0;transform:translateX(24px)}
