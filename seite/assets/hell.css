@@ -209,3 +209,7 @@ header.ahd .pf.r{right:calc(50% - min(470px, 50vw - 12px))}
 #pop{background:rgba(233,239,243,.94)!important}
 #pop iframe{background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 18px 30px rgba(15,38,51,.25))}
 html:has(#pop:not([hidden])) .hdia{display:none!important}
+#planvoll{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;padding:2vmin;cursor:zoom-out}
+#planvoll[hidden]{display:none}
+#planvoll img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;touch-action:pinch-zoom}
+#planvoll button{position:absolute;top:10px;right:14px;background:none;border:0;font:300 2.2rem/1 var(--display,serif);color:#2e5468;cursor:pointer;padding:6px 10px}

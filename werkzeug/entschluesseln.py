@@ -30,7 +30,7 @@ def hell_einbinden(ziel: str) -> int:
                 text = f.read()
             if "hell.css" in text or not HELL_LINK.search(text):
                 continue
-            neu = HELL_LINK.sub(lambda m: m.group(1) + '<link rel="stylesheet" href="' + m.group(2) + 'hell.css?v=20261219w">', text, count=1)
+            neu = HELL_LINK.sub(lambda m: m.group(1) + '<link rel="stylesheet" href="' + m.group(2) + 'hell.css?v=20261219x">', text, count=1)
             if "<header" in neu and "hdia" not in neu:
                 neu = neu.replace("</header>", '<span class="hdia" aria-hidden="true"></span></header>', 1)
             neu = neu.replace('content="#0f2633"', 'content="#0b1f2b"')
