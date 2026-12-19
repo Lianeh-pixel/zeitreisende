@@ -2,7 +2,7 @@
 :root{--bg:#ffffff;--bg2:#ffffff;--panel:#f3f6f8;--cream:#0f2633;--ink:#2a3d49;--muted:#6a7a84;--gold:#3d6a80;--gold2:#2e5468;--line:rgba(15,38,51,.14);--corners:none}
 html{background:#fff}
 body{background:radial-gradient(1100px 620px at 50% -160px,#e9f0f4 0%,#fff 70%) no-repeat;background-color:#fff}
-::selection{background:#0f2633;color:#fff}
+::selection{background:#1f6f7a;color:#fff}
 .dial{color:#2e5468;opacity:.4}
 .dial text{fill:#0f2633}
 .emblem img{box-shadow:0 0 0 1px rgba(15,38,51,.18),0 0 0 9px #fff,0 0 0 10px rgba(15,38,51,.14),0 26px 50px -18px rgba(15,38,51,.45)}
