@@ -74,7 +74,7 @@ header .dial{color:#cfe4ee;opacity:.85;filter:drop-shadow(0 0 6px rgba(140,195,2
 .statuten li b{color:#3d6a80}
 figure.plan{padding:0;margin:2em 0 0;max-width:none}
 figure.plan::before{display:none}
-figure.plan img{border:1px solid rgba(46,84,104,.2)}
+figure.plan img{border:0;background:#fff}
 
 body{background:#e9eff3!important}
 .hdia{background:#e9eff3!important;box-shadow:inset 0 0 0 4px #e9eff3,inset 0 0 0 5px rgba(22,63,86,.45)!important}
