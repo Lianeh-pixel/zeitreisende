@@ -89,6 +89,7 @@ jobs:
           glob rm -f daten-*/dateien/3?Beweisstuecke/Ersatzprotokolle?(alle).zip
           glob rm -f daten-*/dateien/4?Spielmaterialien/Depeschen?Akt?I?bis?IV.pdf
           glob rm -f daten-*/dateien/4?Spielmaterialien/Spielmaterialien?gesammelt?(Notizbuch,?Grundriss,?Statuten,?Anklageschrift).pdf
+          glob rm -f daten-*/dateien/5?Save?the?Date/Save?the?Date?-?FINAL?Folienmaster.pptx
           EOF
           sed -i 's/^ *//' "$RUNNER_TEMP/aufraeumen.lftp"
           lftp -f "$RUNNER_TEMP/aufraeumen.lftp" >/dev/null 2>&1 || true
