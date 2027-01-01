@@ -70,7 +70,8 @@ jobs:
             set net:timeout 30
             set net:reconnect-interval-base 5
             open --user \"$STRATO_BENUTZER\" --env-password sftp://$STRATO_HOST
-            mirror --reverse --no-perms --parallel=4 --verbose=1 \
+            # --verbose=0: keine Dateinamen im öffentlichen Protokoll (Pfade mit Zugangs-Token)
+            mirror --reverse --no-perms --parallel=4 --verbose=0 \
               -x '^admin/daten-[^/]+/((setup|mitbringen|passwort|besetzung|termin|gaeste|todo|tl-geheim)\\.php|sperre\\.json)$' \
               -x '(^|/)Original - [^/]*$' \
               \"$RUNNER_TEMP/Zeitreisende/\" \"$ZIELORDNER/\"
